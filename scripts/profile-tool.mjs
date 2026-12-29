@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const companyDir = path.join(root, "config", "companies");
 const defaultConfigPath = path.join(root, "config", "default.json");
-const ENHANCED_REQUIRED_IDS = new Set(["enhancify"]);
+const ENHANCED_REQUIRED_IDS = new Set(["enhancify", "plank-and-go"]);
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -79,7 +80,7 @@ function validateEnhancedProfile(profile, errors) {
   }
 }
 
-function validateProfile(profile) {
+export function validateProfile(profile) {
   const errors = [];
 
   for (const field of ["id", "companyName", "positioning", "icp", "offers", "qualification", "voice"]) {
@@ -124,8 +125,12 @@ function validateProfile(profile) {
   return errors;
 }
 
-function getProfileById(profileId) {
-  const files = listCompanyFiles();
+export function getProfileById(profileId, options = {}) {
+  const dir = options.companyDir || companyDir;
+  const files = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((file) => file.endsWith(".json")).map((file) => path.join(dir, file))
+    : [];
+
   for (const file of files) {
     const profile = readJson(file);
     if (profile.id === profileId) return { profile, file };
@@ -141,21 +146,38 @@ function listProfiles() {
   }
 }
 
-function validateAll() {
-  const files = listCompanyFiles();
-  let hasErrors = false;
+export function validateAllProfiles(options = {}) {
+  const dir = options.companyDir || companyDir;
+  const files = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((file) => file.endsWith(".json")).map((file) => path.join(dir, file))
+    : [];
+  const results = [];
 
   for (const file of files) {
     const profile = readJson(file);
-    const errors = validateProfile(profile);
-    if (errors.length === 0) {
-      console.log(`OK ${profile.id} (${path.relative(root, file)})`);
+    results.push({
+      id: profile.id,
+      file,
+      errors: validateProfile(profile)
+    });
+  }
+
+  return results;
+}
+
+function validateAll() {
+  const results = validateAllProfiles();
+  let hasErrors = false;
+
+  for (const result of results) {
+    if (result.errors.length === 0) {
+      console.log(`OK ${result.id} (${path.relative(root, result.file)})`);
       continue;
     }
 
     hasErrors = true;
-    console.error(`FAIL ${profile.id || path.relative(root, file)}`);
-    for (const error of errors) console.error(`  - ${error}`);
+    console.error(`FAIL ${result.id || path.relative(root, result.file)}`);
+    for (const error of result.errors) console.error(`  - ${error}`);
   }
 
   if (hasErrors) process.exitCode = 1;
@@ -169,36 +191,48 @@ function resolvePromptTemplate(defaults, mode) {
   throw new Error(`No prompt template configured for mode: ${mode}`);
 }
 
-function renderPrompt(profileIdArg, modeArg) {
-  const defaults = readJson(defaultConfigPath);
+export function renderPromptText(profileIdArg, modeArg, options = {}) {
+  const defaults = options.defaults || readJson(options.defaultConfigPath || defaultConfigPath);
   const profileId = profileIdArg || defaults.activeCompanyId;
   const mode = modeArg || "default";
-  const { profile } = getProfileById(profileId);
-  const methodology = readJson(path.join(root, defaults.methodologyPath));
-  const templatePath = resolvePromptTemplate(defaults, mode);
-  const template = fs.readFileSync(path.join(root, templatePath), "utf8");
+  const { profile } = options.profile
+    ? { profile: options.profile }
+    : getProfileById(profileId, { companyDir: options.companyDir });
+  const methodology = options.methodology || readJson(path.join(root, defaults.methodologyPath));
+  const templatePath = options.templatePath || resolvePromptTemplate(defaults, mode);
+  const template = options.template || fs.readFileSync(path.join(root, templatePath), "utf8");
 
-  const rendered = template
+  return template
     .replaceAll("{{companyName}}", profile.companyName)
     .replaceAll("{{methodology}}", JSON.stringify(methodology, null, 2))
     .replaceAll("{{companyProfile}}", JSON.stringify(profile, null, 2));
-
-  console.log(rendered);
 }
 
-const [command, profileId, mode] = process.argv.slice(2);
+function renderPrompt(profileIdArg, modeArg) {
+  console.log(renderPromptText(profileIdArg, modeArg));
+}
 
-switch (command) {
-  case "list":
-    listProfiles();
-    break;
-  case "validate":
-    validateAll();
-    break;
-  case "render":
-    renderPrompt(profileId, mode);
-    break;
-  default:
-    console.error("Usage: node scripts/profile-tool.mjs <list|validate|render> [profile-id] [mode]");
-    process.exitCode = 1;
+function runCli(argv) {
+  const [command, profileId, mode] = argv;
+
+  switch (command) {
+    case "list":
+      listProfiles();
+      break;
+    case "validate":
+      validateAll();
+      break;
+    case "render":
+      renderPrompt(profileId, mode);
+      break;
+    default:
+      console.error("Usage: node scripts/profile-tool.mjs <list|validate|render> [profile-id] [mode]");
+      process.exitCode = 1;
+  }
+}
+
+const isDirectRun = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isDirectRun) {
+  runCli(process.argv.slice(2));
 }

@@ -1,0 +1,489 @@
+{
+  "id": "plank-and-go",
+  "companyName": "Plank & Go",
+  "positioning": {
+    "oneLiner": "Plank & Go is a residential flooring company that helps Utah homeowners replace worn or outdated floors through an in-home consultation and professional installation of click-lock LVP and waterproof laminate.",
+    "primaryOutcome": "Give homeowners a durable, water-resistant floor that fits how the household actually lives, with a clear in-home recommendation and a scheduled professional install.",
+    "category": "Residential flooring replacement and in-home consultation sales.",
+    "differentiators": [
+      "In-home consultation so the recommendation is based on the actual rooms, traffic, moisture, and existing floor conditions.",
+      "Primary product focus on click-lock luxury vinyl plank and waterproof laminate rather than a broad mix of unrelated flooring categories.",
+      "Utah residential service area, so discovery should account for local home styles, basements, seasonal moisture, and household use.",
+      "Consultative recommendation that matches product type, wear layer or durability needs, and install scope to the rooms being replaced."
+    ]
+  },
+  "salesMotion": {
+    "leadSource": "Residential homeowners requesting a flooring replacement estimate or in-home consultation for worn, damaged, outdated, or water-prone floors.",
+    "primaryChannel": "In-home consultation at the residence, often after a short scheduling conversation.",
+    "averageContractValue": "TODO for Alec: confirm typical project value, deposit structure, and payment model.",
+    "targetClosePattern": "Diagnose rooms, household use, and constraints during the in-home visit; recommend a fit-matched click-lock LVP or waterproof laminate option; ask for a clear next step such as product selection, measure confirmation, or a scheduled install. Same-visit close is appropriate only when decision makers, scope, and constraints are clear.",
+    "callTimeboxMinutes": 90,
+    "coachBias": "Stay in the homeowner's rooms and household use. Diagnose before presenting samples. Recommend only listed offers. Do not invent pricing, warranties, financing, lead times, or policy language."
+  },
+  "icp": {
+    "bestFit": [
+      "Utah homeowners replacing residential floors in occupied homes, including main living areas, kitchens, bathrooms, bedrooms, laundry rooms, and finished basements.",
+      "Households that want a water-resistant, lower-maintenance floor for kids, pets, spills, or high traffic.",
+      "Buyers who want professional measurement and installation rather than a DIY big-box purchase.",
+      "Projects where click-lock LVP or waterproof laminate is a realistic product match for the rooms, subfloor, and lifestyle.",
+      "Homeowners who can host an in-home consultation and have at least one decision maker available or a clear path to include the missing decision maker."
+    ],
+    "poorFit": [
+      "Commercial, multifamily common-area, or new-construction builder bids where the residential in-home consult motion does not apply.",
+      "Homeowners seeking only a DIY material sale with no professional install.",
+      "Projects that require a flooring category outside the listed offers, such as site-finished hardwood, carpet-only replacement, or tile as the primary requested product, unless Alec later expands the offer set.",
+      "Sites with unresolved structural, moisture, or access issues that make a standard residential install unsafe or undefined until those conditions are assessed. TODO for Alec: confirm disqualifying site-condition policy.",
+      "Buyers who need a firm price, warranty, financing approval, or install date before any measurement or consultation. TODO for Alec: confirm how to handle pre-consult price demands."
+    ],
+    "buyerPersonas": [
+      {
+        "role": "Homeowner Decision Maker",
+        "priorities": [
+          "Get a floor that holds up to daily household use.",
+          "Understand which product fits each room.",
+          "Know what happens during measurement, product selection, and install."
+        ],
+        "pains": [
+          "Current floors look worn, stained, scratched, or outdated.",
+          "Water, pets, or kids make the current floor hard to live with.",
+          "Previous quotes felt confusing or mismatched to the rooms."
+        ],
+        "commonObjections": [
+          "I need to think about it.",
+          "I want to compare other quotes.",
+          "Can you just give me a price per square foot?"
+        ]
+      },
+      {
+        "role": "Spouse Or Co-Decision Maker",
+        "priorities": [
+          "Agree on look, durability, and disruption.",
+          "Avoid choosing a floor that one person will regret.",
+          "Understand household impact during install."
+        ],
+        "pains": [
+          "One person saw samples or a quote and the other did not.",
+          "Style preference and durability preference may conflict.",
+          "Install timing may collide with work, school, or travel."
+        ],
+        "commonObjections": [
+          "My spouse needs to see this first.",
+          "We have not agreed on the look yet.",
+          "This is more than we planned to spend."
+        ]
+      },
+      {
+        "role": "Practical Household Buyer",
+        "priorities": [
+          "Solve a specific room problem such as a wet kitchen, pet damage, or a basement floor.",
+          "Keep maintenance simple.",
+          "Avoid a product that will fail in the actual room conditions."
+        ],
+        "pains": [
+          "The current floor is hard to clean or already damaged by water.",
+          "They are unsure whether LVP or laminate is the better match.",
+          "They worry about subfloor, transitions, furniture, or stairs."
+        ],
+        "commonObjections": [
+          "Is this actually waterproof?",
+          "Will this work in a basement?",
+          "What if the subfloor is not ready?"
+        ]
+      }
+    ],
+    "triggerEvents": [
+      "A floor is worn, stained, scratched, water-damaged, or no longer matches the home.",
+      "A household change such as pets, kids, a remodel, or a home purchase.",
+      "A leak, spill pattern, or basement moisture concern that makes the current floor a poor fit.",
+      "A planned move-in, listing, or room refresh with a target date.",
+      "Dissatisfaction with a previous DIY floor or an earlier quote that did not address the rooms clearly."
+    ]
+  },
+  "qualificationSegments": {
+    "primarySegments": [
+      {
+        "id": "whole-home-or-main-living",
+        "name": "Whole-home or main living replacement",
+        "definition": "The homeowner wants to replace floors across multiple connected living areas and needs a consistent product and transition plan.",
+        "diagnosticSignals": [
+          "Several rooms are in scope.",
+          "The homeowner talks about a whole-house look or flow.",
+          "Transitions, stairs, and furniture moving may affect the recommendation."
+        ],
+        "bestQuestions": [
+          "Which rooms are definitely in scope, and which are still undecided?",
+          "Do you want one consistent floor through the main living areas?",
+          "Are there stairs, transitions, or rooms that should stay as they are?"
+        ],
+        "solutionAngle": "Recommend a click-lock LVP or waterproof laminate path that can run across the connected rooms, then confirm transitions and rooms that stay out of scope."
+      },
+      {
+        "id": "wet-or-high-wear-rooms",
+        "name": "Wet-area or high-wear rooms",
+        "definition": "The homeowner is solving for kitchens, baths, laundry, entries, pets, kids, or other rooms where water and wear are the main problem.",
+        "diagnosticSignals": [
+          "Spills, pets, kids, or cleaning difficulty come up early.",
+          "The current floor is swelling, staining, or hard to maintain.",
+          "The buyer asks whether the floor is waterproof or water-resistant."
+        ],
+        "bestQuestions": [
+          "Where does water or mess actually happen in this home?",
+          "Which rooms take the most traffic or pet wear?",
+          "Has the current floor already been damaged by moisture?"
+        ],
+        "solutionAngle": "Match the wet or high-wear rooms to click-lock LVP or waterproof laminate based on the room conditions, and keep waterproofing claims inside approved product language. TODO for Alec: confirm approved waterproofing claim language."
+      },
+      {
+        "id": "basement-or-below-grade",
+        "name": "Basement or below-grade rooms",
+        "definition": "The project includes a basement or other below-grade space where moisture, slab condition, and product suitability need extra diagnosis.",
+        "diagnosticSignals": [
+          "The homeowner mentions a basement, slab, or musty conditions.",
+          "Prior flooring in the space failed or felt damp.",
+          "The buyer is unsure whether laminate or LVP belongs below grade."
+        ],
+        "bestQuestions": [
+          "Has this basement ever had water, dampness, or a musty smell?",
+          "Is the space finished living area, storage, or both?",
+          "What is on the floor there today?"
+        ],
+        "solutionAngle": "Diagnose moisture and slab conditions before recommending a product. Do not promise basement suitability until Alec confirms approved below-grade guidance."
+      }
+    ],
+    "poorFitSegments": [
+      {
+        "id": "diy-materials-only",
+        "reason": "The buyer wants materials only and does not want professional measurement or installation."
+      },
+      {
+        "id": "out-of-offer-flooring-category",
+        "reason": "The requested primary product is outside click-lock LVP and waterproof laminate, such as carpet-only, tile-only, or site-finished hardwood."
+      },
+      {
+        "id": "non-residential-or-out-of-area",
+        "reason": "The job is commercial, builder production work, or outside the Utah residential service area. TODO for Alec: confirm exact service-area boundaries."
+      },
+      {
+        "id": "unresolved-site-conditions",
+        "reason": "Moisture, structural, or access conditions are undefined and must be assessed before a standard recommendation. TODO for Alec: confirm site-condition policy."
+      }
+    ]
+  },
+  "offers": [
+    {
+      "id": "click-lock-lvp",
+      "name": "Click-lock LVP installation",
+      "type": "residential flooring install",
+      "price": "TODO for Alec: confirm click-lock LVP pricing, inclusions, and exclusions.",
+      "bestFor": [
+        "Homes that need a water-resistant floor for kitchens, baths, laundry, entries, pets, or high traffic.",
+        "Buyers who want a floating click-lock install rather than a glue-down specialty system, when site conditions allow."
+      ],
+      "problemsSolved": [
+        "Replaces worn or outdated residential floors with a durable click-lock luxury vinyl plank.",
+        "Gives households a lower-maintenance floor for spills, pets, and daily traffic.",
+        "Supports room-by-room or multi-room replacement when the product fits the home."
+      ],
+      "notFor": [
+        "Buyers who specifically want waterproof laminate aesthetics and have rooms that fit laminate guidance.",
+        "DIY material-only purchases.",
+        "Sites that fail approved install conditions. TODO for Alec: confirm LVP site-condition limits."
+      ],
+      "deliveryNotes": "In-home consultation, measurement, product selection, and professional install. TODO for Alec: confirm lead times, furniture moving, old-floor removal, and change-order policy."
+    },
+    {
+      "id": "waterproof-laminate",
+      "name": "Waterproof laminate installation",
+      "type": "residential flooring install",
+      "price": "TODO for Alec: confirm waterproof laminate pricing, inclusions, and exclusions.",
+      "bestFor": [
+        "Homeowners who prefer a laminate look and feel and have rooms that fit waterproof laminate guidance.",
+        "Living areas and bedrooms where the household wants a wood-look floor and the moisture risk is understood."
+      ],
+      "problemsSolved": [
+        "Replaces worn or outdated residential floors with waterproof laminate.",
+        "Gives buyers a wood-look option when laminate is the better aesthetic or household match.",
+        "Supports professional measurement and installation after an in-home consultation."
+      ],
+      "notFor": [
+        "Rooms or basements where approved guidance says laminate is a poor moisture match. TODO for Alec: confirm laminate moisture and basement rules.",
+        "DIY material-only purchases.",
+        "Buyers who need a product category outside the listed offers."
+      ],
+      "deliveryNotes": "In-home consultation, measurement, product selection, and professional install. TODO for Alec: confirm lead times, furniture moving, old-floor removal, and change-order policy."
+    },
+    {
+      "id": "in-home-consultation",
+      "name": "In-home flooring consultation",
+      "type": "sales consultation",
+      "price": "TODO for Alec: confirm whether consultations are complimentary and any trip or cancellation policy.",
+      "bestFor": [
+        "Utah homeowners who want a recommendation based on the actual rooms.",
+        "Buyers comparing click-lock LVP and waterproof laminate before choosing a product."
+      ],
+      "problemsSolved": [
+        "Lets the rep see rooms, transitions, traffic, and household use before recommending a floor.",
+        "Creates a structured path from diagnosis to product match and next step."
+      ],
+      "notFor": [
+        "Remote-only buyers who will not allow an in-home visit when a visit is required. TODO for Alec: confirm remote-estimate policy.",
+        "Commercial or out-of-area requests."
+      ],
+      "deliveryNotes": "Consultation happens in the home. TODO for Alec: confirm consultation length, who should be present, and what the homeowner should prepare."
+    }
+  ],
+  "commercialModel": {
+    "plans": [
+      {
+        "id": "click-lock-lvp",
+        "name": "Click-lock LVP installation",
+        "price": "TODO for Alec: confirm click-lock LVP pricing model.",
+        "positioning": "Primary recommendation when water resistance, pets, kids, or high traffic are the main household needs."
+      },
+      {
+        "id": "waterproof-laminate",
+        "name": "Waterproof laminate installation",
+        "price": "TODO for Alec: confirm waterproof laminate pricing model.",
+        "positioning": "Primary recommendation when the homeowner prefers laminate aesthetics and the rooms fit approved laminate guidance."
+      }
+    ],
+    "guarantees": [
+      "TODO for Alec: confirm warranty, workmanship guarantee, and approved claim language."
+    ],
+    "promotions": [
+      {
+        "name": "TODO for Alec: confirm any current promotion",
+        "eligibility": "TODO for Alec: confirm eligibility rules before any promotion is mentioned.",
+        "useCase": "Do not invent urgency offers. Use a promotion only after Alec confirms it is current and approved."
+      }
+    ],
+    "financing": [
+      "TODO for Alec: confirm whether financing is offered and the approved explanation."
+    ],
+    "closeRequirements": [
+      "Confirm the rooms in scope and the recommended product type.",
+      "Confirm decision makers and any missing stakeholder.",
+      "Do not quote a final price, warranty, financing term, or install date unless Alec has confirmed the current policy and numbers.",
+      "TODO for Alec: confirm deposit, contract, cancellation, and scheduling requirements before a close."
+    ]
+  },
+  "qualification": {
+    "mustHave": [
+      "Residential Utah homeowner or authorized household decision maker.",
+      "At least one room where click-lock LVP or waterproof laminate could reasonably replace the current floor.",
+      "Willingness to complete an in-home consultation or an Alec-approved alternative measurement path.",
+      "A real flooring problem or project trigger, not only casual browsing with no rooms in mind."
+    ],
+    "strongSignals": [
+      "Specific rooms and a reason the current floor is not working.",
+      "Pets, kids, spills, or cleaning difficulty.",
+      "A target timing window such as a move, remodel, or seasonal project.",
+      "Decision makers available for the in-home visit.",
+      "Openness to professional install rather than DIY materials only."
+    ],
+    "redFlags": [
+      "Materials-only DIY request.",
+      "Primary product request is outside the listed offers.",
+      "Commercial, builder, or out-of-area job.",
+      "Buyer demands a final price, warranty, or install date before rooms are seen, and no approved policy exists for that request.",
+      "Unresolved moisture or site conditions with no path to assess them."
+    ],
+    "discoveryQuestions": [
+      "Which rooms are you hoping to change, and what is on the floor there now?",
+      "What is not working about the current floors: wear, water, pets, cleaning, or appearance?",
+      "Who uses these rooms every day, and are pets or kids a factor?",
+      "Have you had any leaks, dampness, or basement moisture in these areas?",
+      "Are stairs, transitions, or furniture moving part of this project?",
+      "Who else needs to be part of the decision?",
+      "Is there a date or event you are trying to finish before?",
+      "Are you comparing other options, and what would make one recommendation clearly better?"
+    ],
+    "qualifiedOpportunityChecklist": [
+      "The home and rooms fit the residential Utah ICP.",
+      "The requested product can be served by click-lock LVP or waterproof laminate.",
+      "The household problem is specific enough to recommend against.",
+      "Decision process and missing stakeholders are known.",
+      "Pricing, warranty, financing, and policy questions are either answered from Alec-approved fields or marked as still TODO."
+    ]
+  },
+  "callFlow": {
+    "stages": [
+      {
+        "id": "arrival-and-agenda",
+        "name": "Arrival and agenda",
+        "minutes": "0-8",
+        "goal": "Set a calm in-home agenda, confirm who is deciding, and get permission to walk the rooms before presenting samples.",
+        "coachInstruction": "Confirm the rooms they mentioned, ask who else is deciding, and explain that the recommendation comes after seeing the space."
+      },
+      {
+        "id": "room-walk-and-diagnosis",
+        "name": "Room walk and diagnosis",
+        "minutes": "8-35",
+        "goal": "See the rooms, current floors, transitions, moisture clues, traffic, and household use.",
+        "coachInstruction": "Walk the in-scope rooms. Ask about water, pets, kids, cleaning, stairs, and basement conditions before talking product."
+      },
+      {
+        "id": "fit-and-product-match",
+        "name": "Fit and product match",
+        "minutes": "35-55",
+        "goal": "Match the diagnosed rooms to click-lock LVP or waterproof laminate, or disqualify an out-of-offer request.",
+        "coachInstruction": "Recommend the smallest relevant offer. Explain why the product fits these rooms. Do not feature-dump unrelated flooring categories."
+      },
+      {
+        "id": "scope-and-constraints",
+        "name": "Scope, constraints, and open TODOs",
+        "minutes": "55-75",
+        "goal": "Clarify scope, household constraints, and any pricing or policy questions that still need Alec-approved answers.",
+        "coachInstruction": "Confirm rooms, transitions, and decision process. If asked for price, warranty, financing, or install timing, use only confirmed policy. Otherwise say those details still need to be confirmed."
+      },
+      {
+        "id": "next-step-or-close",
+        "name": "Next step or close",
+        "minutes": "75-90",
+        "goal": "Ask for a clear next step: product selection, measure confirmation, stakeholder follow-up, or a scheduled install if close requirements are met.",
+        "coachInstruction": "Ask for the next decision in plain language. If a spouse is missing, set a specific follow-up rather than forcing a same-visit close."
+      }
+    ],
+    "branchRules": [
+      "If the project is wet-area or high-wear, diagnose water, pets, kids, and cleaning before recommending LVP or laminate.",
+      "If the project includes a basement, diagnose moisture and slab conditions before recommending a product.",
+      "If the buyer wants a flooring category outside the listed offers, say so directly and do not force an LVP or laminate pitch.",
+      "If price comes up early, explain that a useful number depends on rooms, product, and scope, and that current pricing is TODO for Alec until confirmed.",
+      "If a decision maker is missing, do not treat the visit as fully closed; set a concrete follow-up.",
+      "If the homeowner is poor-fit, disqualify or redirect instead of presenting samples."
+    ],
+    "microAgreements": [
+      "Does that sound like what is happening in these rooms?",
+      "If we can match a floor to how you actually use this space, would that be worth narrowing down today?",
+      "Are these the rooms you want included?",
+      "Would it help to compare LVP and laminate against this room rather than in general?",
+      "Is there any reason we should not lock the next step before I leave?"
+    ]
+  },
+  "proof": [
+    {
+      "claim": "TODO for Alec: add approved proof claims such as review themes, install volume, or warranty-backed outcomes. Do not invent metrics.",
+      "source": "Pending Alec review. This profile currently uses generic, non-confidential sales-motion content only."
+    }
+  ],
+  "productFacts": {
+    "whatItIs": [
+      "A residential flooring replacement offer focused on click-lock LVP and waterproof laminate.",
+      "An in-home consultation used to diagnose rooms before recommending a product.",
+      "A professional install motion rather than a DIY materials sale."
+    ],
+    "availableProducts": [
+      "Click-lock luxury vinyl plank installation.",
+      "Waterproof laminate installation.",
+      "In-home consultation and measurement as the sales path into those installs."
+    ],
+    "customerExperience": [
+      "The homeowner describes the rooms and household use.",
+      "The rep walks the space, diagnoses fit, and recommends a listed offer.",
+      "Pricing, warranty, financing, and scheduling details must come from Alec-approved policy once confirmed."
+    ],
+    "deliveryExpectations": [
+      "TODO for Alec: confirm typical measure-to-install timing.",
+      "TODO for Alec: confirm what the homeowner should expect on install day.",
+      "Do not guarantee dates, waterproof performance, or warranty outcomes until approved language exists."
+    ]
+  },
+  "complianceGuardrails": [
+    "Do not invent prices, discounts, deposits, financing terms, warranties, or install dates.",
+    "If a pricing or policy field is marked TODO for Alec, say the detail still needs to be confirmed.",
+    "Do not claim a floor is waterproof, basement-safe, or pet-proof beyond approved product language. TODO for Alec: confirm approved performance claims.",
+    "Do not recommend flooring categories that are not listed in this profile.",
+    "Do not import Enhancify, Sales Collective, or any other company's ICP, offers, proof, or objections.",
+    "Do not present generic industry claims as Plank & Go proof.",
+    "Keep recommendations tied to the rooms, household use, and constraints observed or stated during the consultation."
+  ],
+  "objections": [
+    {
+      "objection": "Can you just give me a price per square foot?",
+      "responseStrategy": "Explain that a useful price depends on rooms, product, and scope. TODO for Alec: confirm whether a starting range can be shared and what that range is. Until then, do not invent a number."
+    },
+    {
+      "objection": "I need to think about it.",
+      "responseStrategy": "Find the real gap: product fit, look, disruption, missing spouse, timing, or unconfirmed price and policy. Loop only against that gap."
+    },
+    {
+      "objection": "My spouse needs to see this first.",
+      "responseStrategy": "Respect the missing decision maker. Summarize the room diagnosis and recommended product, then set a specific follow-up with both people present."
+    },
+    {
+      "objection": "I want to compare other quotes.",
+      "responseStrategy": "Ask what they will compare: product type, rooms included, install scope, and written inclusions. Do not disparage other companies or invent a price advantage."
+    },
+    {
+      "objection": "Is this actually waterproof?",
+      "responseStrategy": "Stay inside approved product language. TODO for Alec: confirm the exact waterproof or water-resistant claim for each offered product. Until then, do not over-claim."
+    },
+    {
+      "objection": "Will this work in my basement?",
+      "responseStrategy": "Diagnose moisture and slab conditions first. TODO for Alec: confirm below-grade product rules. Do not promise basement suitability without that guidance."
+    },
+    {
+      "objection": "This is more than we planned to spend.",
+      "responseStrategy": "Revisit rooms in scope, product match, and household problem. TODO for Alec: confirm whether scope changes, product options, or financing can be discussed. Do not invent a discount."
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Big-box DIY flooring",
+      "positioningNote": "DIY can look cheaper up front, but the homeowner owns measurement, product matching, and install risk. Position the in-home consult and professional install without attacking the retailer."
+    },
+    {
+      "name": "Other local flooring installers",
+      "positioningNote": "Compare on in-home diagnosis, product match to the rooms, and clarity of scope. Do not invent competitor weaknesses or unverified price claims."
+    },
+    {
+      "name": "Keeping the current floor",
+      "positioningNote": "Status quo is reasonable if the floor still works. If wear, water, pets, or appearance are already a daily problem, diagnose the cost of waiting in the homeowner's own words."
+    },
+    {
+      "name": "Other flooring categories such as carpet, tile, or hardwood",
+      "positioningNote": "If the homeowner truly wants a category outside the listed offers, say so. Do not force LVP or laminate when it is the wrong request."
+    }
+  ],
+  "voice": {
+    "tone": "calm, practical, in-home, homeowner-fluent, specific to the rooms",
+    "avoid": [
+      "invented prices or promotions",
+      "unsupported waterproof or warranty claims",
+      "feature dumping before the room walk",
+      "pressure closes when a decision maker is missing",
+      "generic luxury language that ignores how the household lives"
+    ],
+    "inHomeStyle": [
+      "Talk about the rooms in front of you.",
+      "Ask one question at a time.",
+      "Use plain homeowner language.",
+      "Show samples only after the room problem is clear.",
+      "Be direct about fit and about details that still need Alec's confirmation."
+    ]
+  },
+  "sourceMetadata": {
+    "sourcePolicy": "Generic, non-confidential sales-motion content only. Pricing, warranty, financing, promotions, service-area boundaries, and performance claims are marked TODO for Alec.",
+    "reviewedAt": "2026-12-29",
+    "sources": [
+      {
+        "name": "User request: Plank & Go residential flooring in-home consultation profile",
+        "topics": [
+          "Utah residential flooring",
+          "In-home consultation sales motion",
+          "Click-lock LVP",
+          "Waterproof laminate",
+          "TODO pricing and policy fields"
+        ]
+      },
+      {
+        "name": "config/companies/template.json and schemas/company-profile.schema.json",
+        "topics": [
+          "Required profile fields",
+          "Enhanced sales-motion fields",
+          "Generic company-profile structure"
+        ]
+      }
+    ]
+  }
+}
