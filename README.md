@@ -1,81 +1,148 @@
 # Decoded Coach
 
-Decoded Coach separates the reusable Decoded methodology from company-specific context such as ICP, offers, proof points, competitors, qualification rules, and sales motion.
+Decoded Coach is a sales-coaching system. It keeps the reusable Decoded methodology separate from company-specific context (ICP, offers, proof, competitors, qualification, and sales motion), then uses that combined profile to grade calls, write coaching summaries, generate PDF reports, and power a Next.js control center for reps and managers.
 
-The active company profile is now `enhancify`, configured for a warm inbound, phone-first, one-call-close sales motion.
+The active runtime company is `enhancify`. Other profiles live in `config/companies/`, including `sales-collective` and `plank-and-go`.
 
-## Structure
+## What you can run
 
-- `config/methodology.decoded.json`: reusable Decoded methodology and solutioning principles.
-- `config/default.json`: active runtime profile and prompt template selection.
-- `config/companies/*.json`: swappable company profiles, including `plank-and-go` for a Utah residential flooring in-home consultation motion.
-- `schemas/company-profile.schema.json`: documented shape for company profiles.
-- `prompts/coach-system.md`: default system prompt template.
-- `prompts/live-call-coach.md`: time-boxed live phone-call coaching prompt.
-- `scripts/profile-tool.mjs`: validates profiles and renders prompts.
-- `docs/enhancify-adaptation.md`: notes for the Enhancify sales motion.
+| Surface | Purpose |
+| --- | --- |
+| Profile tooling | Validate company profiles and render coach prompts |
+| Close CRM export | Pull call activity and lead context into local JSONL |
+| Coaching pipeline | Grade calls and write daily/weekly/monthly/quarterly summaries |
+| PDF reports | Build manager, rep, and scorecard packets from local outputs |
+| Weekly in-home review | Draft Plank & Go appointment reviews from local transcripts |
+| Web control center | Rep/manager dashboards backed by Neon Postgres and Neon Auth |
 
-## Commands
+## Prerequisites
+
+- Node.js 20 or newer (CI uses Node 22)
+- npm 10+
+- Python 3.12 if you generate PDFs
+- Optional: a Neon Postgres database, Neon Auth project, Close API key, OpenRouter/OpenAI key, and Slack bot token
+
+## Setup
 
 ```bash
+git clone https://github.com/abmccull/decoded-coach.git
+cd decoded-coach
+npm ci
+cp .env.example .env
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+
+Edit `.env` only with local or development credentials. `.env` is gitignored. Never commit live keys.
+
+For PDF generation:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+## Local web app
+
+The control center can start without a database. With no `DATABASE_URL`, dashboards render sample coaching data so you can review the UI.
+
+```bash
+npm run dev -- -p 3000
+```
+
+Open [http://localhost:3000/login](http://localhost:3000/login). Until Neon Auth is configured, development mode lets you open `/rep` and `/manager` with sample data. Production fails closed if auth is missing.
+
+Useful routes:
+
+- `/login` — OAuth entry
+- `/rep`, `/rep/calls`, `/rep/summaries` — rep workspace
+- `/manager`, `/manager/reps/[repId]`, `/manager/reports` — manager workspace
+- `/settings/users` — admin role and Close-user mapping
+
+## Database-backed setup
+
+Set these in `.env`:
+
+```dotenv
+DATABASE_URL=postgresql://...
+NEON_AUTH_BASE_URL=https://...
+NEON_AUTH_COOKIE_SECRET=at-least-32-characters
+CRON_SECRET=generate-a-random-secret
+```
+
+Then, against a **development** database only:
+
+```bash
+npm run db:migrate
+npm run db:seed:sales-reps -- --manager-email manager@enhancify.example
+npm run db:import:scorecards -- --file data/coach/codex-review/2026-05-06-over-10min/codex-scorecards.jsonl --calls-file data/close/calls-2026-05.jsonl --date 2026-05-06
+npm run db:summarize -- --date 2026-05-06 --period all
+```
+
+Do not run migrations against production from this README. Role mapping lives in `app_users` and `manager_rep_assignments`. More detail is in `docs/web-control-center.md` and `docs/local-env.md`.
+
+## Everyday commands
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+
 npm run profiles:list
 npm run profiles:validate
 npm run prompt:render -- enhancify
 npm run prompt:render -- enhancify live_call
 npm run prompt:render -- plank-and-go
-npm test
+
+npm run close:check
+npm run coach:interactive
 npm run reports:pdf -- --date 2026-05-06 --variant codex-over-10min
+npm run coach:weekly-review -- --input data/examples/plank-and-go/weekly-review/week-of-2026-12-14 --week 2026-12-14 --provider mock
 ```
 
-## Add A New Company
+`npm test` runs the Node test suite with local fixtures and mocks. It does not call Close, Slack, or a live model provider.
+
+## Add a company profile
 
 1. Copy `config/companies/template.json` to `config/companies/<company-id>.json`.
-2. Replace all placeholder ICP, offer, proof, objections, and qualification fields.
-3. Set `activeCompanyId` in `config/default.json` to the new company id.
-4. Run `npm run profiles:validate`.
-5. Run `npm run prompt:render -- <company-id>` to inspect the assembled coach prompt.
+2. Replace placeholder ICP, offer, proof, objection, and qualification fields.
+3. Keep company-specific facts inside that profile. Methodology, prompts, and tooling should stay generic.
+4. Set `activeCompanyId` in `config/default.json` when that company should be the runtime default.
+5. Run `npm run profiles:validate` and `npm run prompt:render -- <company-id>`.
 
-## Design Principle
+Sales Collective context belongs only in `config/companies/sales-collective.json`. Enhancify context belongs only in `config/companies/enhancify.json`. Plank & Go context belongs only in `config/companies/plank-and-go.json`. Pricing and policy fields in the Plank & Go profile stay marked `TODO for Alec` until those details are confirmed.
 
-Sales Collective-specific context should live only in `config/companies/sales-collective.json`. Enhancify-specific context should live only in `config/companies/enhancify.json`. Plank & Go-specific context should live only in `config/companies/plank-and-go.json`. The methodology, prompts, and tooling should reference a generic company profile interface instead of any one company's ICP, products, or services. Pricing and policy fields in the Plank & Go profile are marked `TODO for Alec` until those details are confirmed.
+See `docs/company-adaptation.md`.
 
-## Close CRM Call Exports
+## Coaching pipeline and reports
 
-Close call activity exports are supported through `npm run close:calls:export`. The export now includes a normalized `close_context` block with lead opportunity pipeline, status, value, and won or lost signals unless you pass `--exclude-lead-enrichment`. See `docs/close-crm-ingestion.md`. Exported CRM data is written under `data/close` and ignored by git.
+- Close exports: `docs/close-crm-ingestion.md`
+- Interactive review packets: `docs/interactive-codex-coaching.md`
+- Scheduled grading and summaries: `docs/automated-coaching-pipeline.md`
+- PDF generation: `docs/pdf-report-generation.md`
+- Report cadence: `docs/report-cadence.md`
+- Plank & Go weekly drafts: `docs/plank-and-go-weekly-review.md`
 
-## Local Environment
+Hosted cron routes live under `/api/cron/*` and require `CRON_SECRET`. Vercel sends `Authorization: Bearer <CRON_SECRET>` when that variable is set. Manual checks can also send `x-cron-secret`.
 
-Persistent local secrets are loaded from `.env`, which is ignored by git. See `docs/local-env.md`.
+Slack delivery is optional. Use `npm run slack:check` before any send, and prefer `--dry-run` for summary delivery. This project should not post to Slack, email, or SMS unless a human explicitly asks.
 
-## Interactive Codex Call Coaching
+## Project layout
 
-Use `npm run coach:interactive` to list Close calls and generate a Codex-ready review packet. See `docs/interactive-codex-coaching.md`.
-
-## Plank & Go Weekly Rep Call Review
-
-Use `npm run coach:weekly-review` to grade a folder of in-home appointment transcripts and write local Markdown/HTML draft reports per rep. Sample files are fake example data. See `docs/plank-and-go-weekly-review.md`.
-
-## PDF Coaching Reports
-
-Use `npm run reports:pdf` to generate manager, rep, scorecard, and combined coaching PDFs from local report outputs. See `docs/pdf-report-generation.md`.
-
-## Scheduled Coaching Automation
-
-Use `npm run coach:grading:30m` for the 30-minute weekday grading pass, `npm run coach:eod` for the end-of-day daily summary run, and `npm run coach:summary:weekly` or `npm run coach:summary:monthly` for DB-backed summary refreshes plus optional Slack delivery for manager or rep audiences. See `docs/automated-coaching-pipeline.md`.
-
-For Vercel production deployment, protected cron endpoints now exist at `/api/cron/grading`, `/api/cron/summaries/daily`, `/api/cron/summaries/weekly`, `/api/cron/summaries/monthly`, and `/api/cron/summaries/quarterly`. Set `CRON_SECRET` in the Vercel project so Vercel sends `Authorization: Bearer <CRON_SECRET>` automatically, or provide the same value yourself with `Authorization` or `x-cron-secret` when manually testing the routes.
-
-## Coaching Report Cadence
-
-Daily reports generate one private rep PDF per rep and one manager team PDF. Weekly, monthly, and quarterly reports are prepared from lower-cadence summaries using `npm run reports:period:prepare`. See `docs/report-cadence.md`.
-
-## Web Coaching Control Center
-
-The repo now includes a Next.js control center for rep and manager coaching dashboards backed by Neon Postgres and Neon Auth.
-
-```bash
-npm run dev -- -p 3000
-npm run build
+```text
+config/                 methodology, runtime defaults, company profiles
+prompts/                coach, grading, and reporting templates
+scripts/                CLI tooling for profiles, Close, coaching, PDFs
+src/                    Next.js control center
+drizzle/                SQL migrations
+tests/                  unit tests for core logic
+docs/                   operator and design notes
 ```
 
-Database setup, import commands, routes, and the v1 data boundary are documented in `docs/web-control-center.md`.
+## CI
+
+GitHub Actions runs install, lint, typecheck, tests, production build, `npm audit`, and `pip-audit` on pull requests and `main`.
+
+## Health notes
+
+The December 2026 repository health pass is in `docs/AUDIT-2026-12.md`. Production readiness gaps that still need environment-specific verification are listed in `docs/production-readiness.md`.

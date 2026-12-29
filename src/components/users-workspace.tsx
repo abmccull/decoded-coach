@@ -12,8 +12,8 @@ export function UsersWorkspace({ data }: { data: DashboardData }) {
   const [mappingFilter, setMappingFilter] = useState<"all" | "needs_close" | "mapped">("all");
   const filteredReps = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return data.reps.filter((rep, index) => {
-      const state = index % 3 === 0 ? "needs_close" : "mapped";
+    return data.reps.filter((rep) => {
+      const state = rep.closeUserId ? "mapped" : "needs_close";
       const matchesQuery = !normalized || rep.name.toLowerCase().includes(normalized) || rep.email.toLowerCase().includes(normalized);
       const matchesState = mappingFilter === "all" || mappingFilter === state;
       return matchesQuery && matchesState;
@@ -65,8 +65,8 @@ export function UsersWorkspace({ data }: { data: DashboardData }) {
             </select>
           </div>
           <div className="user-row-list">
-            {filteredReps.map((rep, index) => {
-              const state = index % 3 === 0 ? "Needs Close ID" : "Mapped";
+            {filteredReps.map((rep) => {
+              const state = rep.closeUserId ? "Mapped" : "Needs Close ID";
               return (
               <button key={rep.id} className={`user-map-row ${selected?.id === rep.id ? "selected" : ""}`} type="button" onClick={() => setSelectedId(rep.id)}>
                 <span className="avatar">{initials(rep.name)}</span>

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 
 function truthy(value: string | null) {
@@ -18,6 +19,17 @@ export function unauthorizedCronResponse(message: string, status = 401) {
   return NextResponse.json({ ok: false, error: message }, { status });
 }
 
+export function secretsMatch(provided: string | null | undefined, expected: string) {
+  if (!provided) return false;
+  const providedBuffer = Buffer.from(provided);
+  const expectedBuffer = Buffer.from(expected);
+  if (providedBuffer.length !== expectedBuffer.length) {
+    timingSafeEqual(expectedBuffer, expectedBuffer);
+    return false;
+  }
+  return timingSafeEqual(providedBuffer, expectedBuffer);
+}
+
 export function validateCronSecret(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   if (!secret) {
@@ -26,7 +38,8 @@ export function validateCronSecret(request: NextRequest) {
 
   const authHeader = request.headers.get("authorization");
   const headerSecret = request.headers.get("x-cron-secret");
-  if (authHeader === `Bearer ${secret}` || headerSecret === secret) {
+  const bearer = authHeader?.startsWith("Bearer ") ? authHeader.slice("Bearer ".length) : null;
+  if (secretsMatch(bearer, secret) || secretsMatch(headerSecret, secret)) {
     return null;
   }
 

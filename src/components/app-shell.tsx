@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 import type { AppUser } from "@/lib/types";
 import { initials } from "@/lib/format";
+import { RetryButton } from "./retry-button";
 
 const managerNav = [
   { href: "/manager", label: "Manager Dashboard", icon: LayoutDashboard },
-  { href: "/manager/reports", label: "Reports", icon: FileText },
-  { href: "/settings/users", label: "User Mapping", icon: Settings }
+  { href: "/manager/reports", label: "Reports", icon: FileText }
 ];
+
+const adminNav = [{ href: "/settings/users", label: "User Mapping", icon: Settings }];
 
 const repNav = [
   { href: "/rep", label: "My Dashboard", icon: Gauge },
@@ -40,10 +42,13 @@ export function AppShell({
   subtitle?: string;
   children: React.ReactNode;
 }) {
-  const nav = user.role === "rep" ? repNav : [...managerNav, ...repNav];
+  const nav = user.role === "rep" ? repNav : user.role === "admin" ? [...managerNav, ...adminNav, ...repNav] : [...managerNav, ...repNav];
   return (
     <div className="app-shell">
-      <header className="sidebar">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <aside className="sidebar">
         <Link href={user.role === "rep" ? "/rep" : "/manager"} className="brand">
           <span className="brand-mark">
             <ShieldCheck size={18} />
@@ -54,9 +59,15 @@ export function AppShell({
         <nav className="side-nav" aria-label="Primary navigation">
           {nav.map((item) => {
             const Icon = item.icon;
+            const isActive = active === item.href;
             return (
-              <Link key={item.href} href={item.href} className={`side-link ${active === item.href ? "active" : ""}`}>
-                <Icon size={17} />
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`side-link ${isActive ? "active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                <Icon size={17} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -70,9 +81,9 @@ export function AppShell({
             Calls, reports, and coaching visibility are scoped by DB role mappings.
           </p>
         </div>
-      </header>
+      </aside>
 
-      <main className="main">
+      <main className="main" id="main-content">
         <header className="topbar">
           <div>
             <div className="eyebrow">{eyebrow}</div>
@@ -156,7 +167,7 @@ export function ErrorState({ title, body }: { title: string; body: string }) {
       <h2>{title}</h2>
       <p className="muted" style={{ marginTop: 8 }}>{body}</p>
       <div className="detail-actions">
-        <button className="button secondary" type="button">Retry</button>
+        <RetryButton />
       </div>
     </section>
   );

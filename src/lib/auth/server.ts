@@ -1,4 +1,4 @@
-import { createNeonAuth, type NeonAuth } from "@neondatabase/auth/next/server";
+import { createNeonAuth, type NeonAuth } from "@neon/auth/next/server";
 import { NextResponse, type NextRequest } from "next/server";
 
 const authEnabled = Boolean(process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_COOKIE_SECRET);

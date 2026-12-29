@@ -1,30 +1,12 @@
 import fs from "node:fs/promises";
-import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, hasDatabase } from "@/db/client";
 import { appUsers, managerRepAssignments, reportArtifacts } from "@/db/schema";
 import { auth, isNeonAuthConfigured } from "@/lib/auth/server";
+import { resolveReportPath, safePdfFilename } from "@/lib/reports/pdf-path";
 
 export const dynamic = "force-dynamic";
-
-function safeFilename(filePath: string) {
-  return path.basename(filePath).replace(/[^a-zA-Z0-9._-]/g, "_");
-}
-
-function resolveReportPath(storagePath: string) {
-  const outputRoot = path.resolve(process.cwd(), "output", "pdf");
-  const normalized = storagePath.replace(/\\/g, "/").replace(/^\/+/, "");
-  const relativePath = normalized.startsWith("output/pdf/") ? normalized.slice("output/pdf/".length) : normalized;
-  if (path.isAbsolute(relativePath)) {
-    throw new Error("Absolute report paths are not allowed.");
-  }
-  const resolved = path.resolve(outputRoot, relativePath);
-  if (!resolved.startsWith(outputRoot + path.sep) && resolved !== outputRoot) {
-    throw new Error("Report path is outside the allowed PDF output directory.");
-  }
-  return resolved;
-}
 
 type SessionUser = { email?: string | null };
 
@@ -108,7 +90,7 @@ export async function GET(request: NextRequest) {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Length": String(file.byteLength),
-        "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${safeFilename(filePath)}"`
+        "Content-Disposition": `${download ? "attachment" : "inline"}; filename="${safePdfFilename(filePath)}"`
       }
     });
   } catch (error) {
