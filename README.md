@@ -51,6 +51,10 @@ Persistent local secrets are loaded from `.env`, which is ignored by git. See `d
 
 Use `npm run coach:interactive` to list Close calls and generate a Codex-ready review packet. See `docs/interactive-codex-coaching.md`.
 
+## Plank & Go Weekly Rep Call Review
+
+Use `npm run coach:weekly-review` to grade a folder of in-home appointment transcripts and write local Markdown/HTML draft reports per rep. Sample files are fake example data. See `docs/plank-and-go-weekly-review.md`.
+
 ## PDF Coaching Reports
 
 Use `npm run reports:pdf` to generate manager, rep, scorecard, and combined coaching PDFs from local report outputs. See `docs/pdf-report-generation.md`.

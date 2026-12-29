@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-jordan-2026-12-15-orem",
+  "rep_id": "jordan-hale",
+  "rep_name": "Jordan Hale",
+  "week": "2026-12-14",
+  "appointment_at": "2026-12-15T10:00:00-07:00",
+  "homeowner_label": "Example Homeowner A",
+  "city": "Orem",
+  "duration_minutes": 78,
+  "transcript": "Rep: Hi, thanks for having me in. I'm Jordan with Plank and Go. Good to meet you both.\nHomeowner: Come on in. The dog is friendly.\nRep: Beautiful home. Before we walk rooms, who uses the main floor day to day, and are there kids or pets?\nHomeowner: Two kids, one lab, and the kitchen vinyl is peeling by the sink.\nRep: What's not working with the current floors, and which rooms bother you most?\nHomeowner: Kitchen and hallway. We're tired of water sitting by the dishwasher.\nRep: Any moisture or subfloor concerns, and when do you want this done?\nHomeowner: Hoping before spring. Budget is around eight to ten thousand if it solves the water issue.\nRep: Who else decides besides you two?\nHomeowner: Just us.\nRep: Because you mentioned the dog, kids, and water by the sink, I'd show waterproof rigid-core LVP first. This option has a thicker wear layer and a lifetime waterproof warranty.\nHomeowner: That sounds closer to what we need than the shiny samples online.\nRep: I'll measure with you. Kitchen is 186 square feet, hallway 74, and we'll note the transition at the living room carpet.\nHomeowner: Walk me through the quote.\nRep: Line items are tear-out, subfloor prep, LVP, transitions, and install. Total is $9,240.\nHomeowner: Another bid was cheaper.\nRep: I hear you. Fair concern. What would need to be true for this quote to feel right?\nHomeowner: I need to know prep is included so we don't get a surprise.\nRep: Prep is a line item, not an extra later. If the numbers work, can we hold a Thursday install date or take a deposit today?\nHomeowner: Let's hold Thursday and I'll confirm tonight."
+}

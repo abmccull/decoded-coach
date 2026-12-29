@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-jordan-2026-12-09-ogden",
+  "rep_id": "jordan-hale",
+  "rep_name": "Jordan Hale",
+  "week": "2026-12-07",
+  "appointment_at": "2026-12-09T10:00:00-07:00",
+  "homeowner_label": "Example Homeowner G",
+  "city": "Ogden",
+  "duration_minutes": 60,
+  "transcript": "Rep: Hi, thanks for having me. Good to meet you.\nHomeowner: The kitchen laminate is swollen.\nRep: Which rooms, who uses them, any pets, timeline, and budget?\nHomeowner: Kitchen only. Dog. January. About seven thousand.\nRep: Because of the dog and swollen laminate, waterproof LVP is the better fit. This option has a strong wear layer.\nHomeowner: Show me.\nRep: I'll measure: kitchen is 168 square feet. Quote line items are tear-out, prep, LVP, and install. Total $6,940.\nHomeowner: We need to think about it.\nRep: I hear you. Can we book a follow-up next step for Friday?\nHomeowner: Friday works."
+}

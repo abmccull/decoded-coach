@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-jordan-2026-12-19-lehi",
+  "rep_id": "jordan-hale",
+  "rep_name": "Jordan Hale",
+  "week": "2026-12-14",
+  "appointment_at": "2026-12-19T09:15:00-07:00",
+  "homeowner_label": "Example Homeowner C",
+  "city": "Lehi",
+  "duration_minutes": 64,
+  "transcript": "Rep: Hi, thanks for having me in. Beautiful home. Who uses the stairs and bedrooms most?\nHomeowner: Teenagers and a cat. Carpet on the stairs is worn.\nRep: What's not working, what's your timeline, and what's the budget?\nHomeowner: Stairs feel unsafe. We want it done this month. Around four thousand.\nRep: Because you mentioned worn stairs and a cat, a durable stair carpet with a tighter weave will hold up better. This option is quieter than hard surface on stairs.\nHomeowner: That makes sense.\nRep: I'll measure the stair run with you: 14 treads, plus a small landing. Square footage is 48.\nRep: Quote line items are tear-out, pad, carpet, and install. Total $3,780.\nHomeowner: We need to think about it.\nRep: I hear you. What would need to be true to decide today?\nHomeowner: I want to confirm the cat won't shred it.\nRep: This option is a low-loop commercial-style fiber. If that answers it, can we hold a Tuesday install date?\nHomeowner: Yes, let's hold Tuesday."
+}

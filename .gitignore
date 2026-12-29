@@ -13,6 +13,7 @@
 !/reports/daily/.gitkeep
 /reports/weekly/*
 !/reports/weekly/.gitkeep
+/reports/weekly/plank-and-go/
 /reports/monthly/*
 !/reports/monthly/.gitkeep
 /reports/quarterly/*
