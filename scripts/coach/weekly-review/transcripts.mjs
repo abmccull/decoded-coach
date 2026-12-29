@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { transcriptText } from "../shared.mjs";
+import { formatDateInTimeZone } from "../shared.mjs";
+
+const PLANK_AND_GO_TIMEZONE = "America/Denver";
 
 const TRANSCRIPT_EXTENSIONS = new Set([".json", ".md", ".txt"]);
 const DOCUMENTATION_FILE_NAMES = new Set(["readme.md", "readme.txt", "license.md", "changelog.md"]);
@@ -87,11 +89,23 @@ function utterancesFromText(text) {
     });
 }
 
+function inferSpeakerSide(utterance) {
+  if (utterance.speaker_side) return utterance.speaker_side;
+  const label = utterance.speaker_label || utterance.speaker || "";
+  if (!label) return null;
+  return /rep|consultant|sales/i.test(label) ? "rep" : "homeowner";
+}
+
 function normalizeUtterances(raw) {
-  if (Array.isArray(raw?.utterances)) {
-    return raw.utterances.map((utterance) => ({
+  const source = Array.isArray(raw?.utterances)
+    ? raw.utterances
+    : Array.isArray(raw?.recording_transcript?.utterances)
+      ? raw.recording_transcript.utterances
+      : null;
+  if (source) {
+    return source.map((utterance) => ({
       speaker_label: utterance.speaker_label || utterance.speaker || null,
-      speaker_side: utterance.speaker_side || null,
+      speaker_side: inferSpeakerSide(utterance),
       start: utterance.start ?? null,
       end: utterance.end ?? null,
       text: utterance.text || ""
@@ -167,9 +181,15 @@ export function loadAppointmentFile(filePath) {
 
 export function appointmentDate(appointment) {
   if (!appointment.appointment_at) return null;
-  const date = new Date(appointment.appointment_at);
-  if (Number.isNaN(date.getTime())) return String(appointment.appointment_at).slice(0, 10);
-  return date.toISOString().slice(0, 10);
+  const raw = String(appointment.appointment_at);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+  const localOffsetDate = raw.match(/^(\d{4}-\d{2}-\d{2})T.*[+-]\d{2}:?\d{2}$/);
+  if (localOffsetDate) return localOffsetDate[1];
+
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) return raw.slice(0, 10);
+  return formatDateInTimeZone(date, PLANK_AND_GO_TIMEZONE);
 }
 
 export function weekStartMonday(dateString) {
@@ -222,10 +242,9 @@ export function groupAppointmentsByRep(appointments) {
 }
 
 export function appointmentTranscriptText(appointment, maxChars = 120000) {
-  const fullText = transcriptText(
-    { recording_transcript: appointment.recording_transcript },
-    Number.MAX_SAFE_INTEGER
-  );
+  const fullText = (appointment.recording_transcript?.utterances || [])
+    .map((utterance) => `${utterance.speaker_label || utterance.speaker_side || "unknown"}: ${utterance.text || ""}`)
+    .join("\n");
   if (fullText.length <= maxChars) return fullText;
 
   const marker = "\n\n[... middle of long appointment omitted; opening and close retained ...]\n\n";

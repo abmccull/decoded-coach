@@ -10,7 +10,12 @@ import { gradeAppointment } from "../scripts/coach/weekly-review/grade-appointme
 import { validateInHomeScorecard } from "../scripts/coach/weekly-review/llm-grader.mjs";
 import { IN_HOME_RUBRIC_KEYS } from "../scripts/coach/weekly-review/rubric.mjs";
 import { renderWeeklyReportHtml, renderWeeklyReportMarkdown } from "../scripts/coach/weekly-review/render.mjs";
-import { appointmentTranscriptText, loadTranscriptFolder } from "../scripts/coach/weekly-review/transcripts.mjs";
+import {
+  appointmentDate,
+  appointmentTranscriptText,
+  loadTranscriptFolder,
+  normalizeAppointment
+} from "../scripts/coach/weekly-review/transcripts.mjs";
 import { buildWeeklyRepReport } from "../scripts/coach/weekly-review/weekly-report.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -180,6 +185,38 @@ test("long appointment transcripts keep the close instead of dropping the ending
   assert.match(text, /Thanks for having me/);
   assert.match(text, /hold Thursday install/);
   assert.match(text, /opening and close retained/);
+});
+
+test("JSON utterances keep speaker labels when speaker_side is missing", () => {
+  const appointment = normalizeAppointment(
+    {
+      appointment_id: "example-speakers",
+      utterances: [
+        { speaker: "Rep", text: "Thanks for having me." },
+        { speaker_label: "Homeowner", text: "The kitchen floor is peeling." }
+      ]
+    },
+    "example-speakers.json"
+  );
+  const text = appointmentTranscriptText(appointment);
+  assert.match(text, /^Rep: Thanks for having me\./m);
+  assert.match(text, /^Homeowner: The kitchen floor is peeling\./m);
+  assert.equal(appointment.recording_transcript.utterances[0].speaker_side, "rep");
+});
+
+test("Sunday evening Utah appointments stay in the local week", () => {
+  assert.equal(
+    appointmentDate({ appointment_at: "2026-12-20T18:00:00-07:00" }),
+    "2026-12-20"
+  );
+  const appointments = [
+    {
+      appointment_id: "sunday-evening",
+      appointment_at: "2026-12-20T18:00:00-07:00",
+      week: null
+    }
+  ];
+  assert.equal(appointmentDate(appointments[0]) >= "2026-12-14" && appointmentDate(appointments[0]) <= "2026-12-20", true);
 });
 
 test("LLM scorecards must include three distinct quoted strengths and fixes", () => {
