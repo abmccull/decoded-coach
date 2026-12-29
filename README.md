@@ -8,7 +8,7 @@ The active company profile is now `enhancify`, configured for a warm inbound, ph
 
 - `config/methodology.decoded.json`: reusable Decoded methodology and solutioning principles.
 - `config/default.json`: active runtime profile and prompt template selection.
-- `config/companies/*.json`: swappable company profiles.
+- `config/companies/*.json`: swappable company profiles, including `plank-and-go` for a Utah residential flooring in-home consultation motion.
 - `schemas/company-profile.schema.json`: documented shape for company profiles.
 - `prompts/coach-system.md`: default system prompt template.
 - `prompts/live-call-coach.md`: time-boxed live phone-call coaching prompt.
@@ -22,6 +22,8 @@ npm run profiles:list
 npm run profiles:validate
 npm run prompt:render -- enhancify
 npm run prompt:render -- enhancify live_call
+npm run prompt:render -- plank-and-go
+npm test
 npm run reports:pdf -- --date 2026-05-06 --variant codex-over-10min
 ```
 
@@ -35,7 +37,7 @@ npm run reports:pdf -- --date 2026-05-06 --variant codex-over-10min
 
 ## Design Principle
 
-Sales Collective-specific context should live only in `config/companies/sales-collective.json`. Enhancify-specific context should live only in `config/companies/enhancify.json`. The methodology, prompts, and tooling should reference a generic company profile interface instead of any one company's ICP, products, or services.
+Sales Collective-specific context should live only in `config/companies/sales-collective.json`. Enhancify-specific context should live only in `config/companies/enhancify.json`. Plank & Go-specific context should live only in `config/companies/plank-and-go.json`. The methodology, prompts, and tooling should reference a generic company profile interface instead of any one company's ICP, products, or services. Pricing and policy fields in the Plank & Go profile are marked `TODO for Alec` until those details are confirmed.
 
 ## Close CRM Call Exports
 
