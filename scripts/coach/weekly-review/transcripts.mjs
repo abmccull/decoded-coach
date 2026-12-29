@@ -3,6 +3,30 @@ import path from "node:path";
 import { transcriptText } from "../shared.mjs";
 
 const TRANSCRIPT_EXTENSIONS = new Set([".json", ".md", ".txt"]);
+const DOCUMENTATION_FILE_NAMES = new Set(["readme.md", "readme.txt", "license.md", "changelog.md"]);
+
+function isDocumentationFile(filePath) {
+  return DOCUMENTATION_FILE_NAMES.has(path.basename(filePath).toLowerCase());
+}
+
+function looksLikeTranscriptText(text) {
+  const speakerLines = String(text || "")
+    .split(/\r?\n/)
+    .filter((line) => /^([^:]{1,40}):\s+\S/.test(line.trim()));
+  return speakerLines.length >= 2;
+}
+
+function isTranscriptCandidate(filePath) {
+  if (isDocumentationFile(filePath)) return false;
+  const extension = path.extname(filePath).toLowerCase();
+  if (!TRANSCRIPT_EXTENSIONS.has(extension)) return false;
+  if (extension === ".json") return true;
+
+  const text = fs.readFileSync(filePath, "utf8");
+  const { meta, body } = parseFrontMatter(text);
+  if (meta.appointment_id || meta.rep_id || meta.appointment_at || meta.week) return true;
+  return looksLikeTranscriptText(body);
+}
 
 function walkFiles(dirPath) {
   if (!fs.existsSync(dirPath)) {
@@ -17,7 +41,7 @@ function walkFiles(dirPath) {
       files.push(...walkFiles(fullPath));
       continue;
     }
-    if (TRANSCRIPT_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+    if (isTranscriptCandidate(fullPath)) {
       files.push(fullPath);
     }
   }
@@ -120,6 +144,12 @@ export function normalizeAppointment(raw, filePath) {
 
 function loadJsonAppointment(filePath) {
   const raw = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(`Transcript JSON must be an appointment object: ${filePath}`);
+  }
+  if (!raw.transcript && !Array.isArray(raw.utterances) && !raw.recording_transcript) {
+    throw new Error(`JSON file is not an appointment transcript: ${filePath}`);
+  }
   return normalizeAppointment(raw, filePath);
 }
 
@@ -191,11 +221,18 @@ export function groupAppointmentsByRep(appointments) {
   return groups;
 }
 
-export function appointmentTranscriptText(appointment, maxChars = 24000) {
-  return transcriptText(
+export function appointmentTranscriptText(appointment, maxChars = 120000) {
+  const fullText = transcriptText(
     { recording_transcript: appointment.recording_transcript },
-    maxChars
+    Number.MAX_SAFE_INTEGER
   );
+  if (fullText.length <= maxChars) return fullText;
+
+  const marker = "\n\n[... middle of long appointment omitted; opening and close retained ...]\n\n";
+  const available = Math.max(0, maxChars - marker.length);
+  const headChars = Math.floor(available * 0.55);
+  const tailChars = available - headChars;
+  return `${fullText.slice(0, headChars)}${marker}${fullText.slice(-tailChars)}`;
 }
 
 export function appointmentLines(appointment) {

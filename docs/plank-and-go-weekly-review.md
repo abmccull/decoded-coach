@@ -24,7 +24,7 @@ The weekly draft includes:
 
 ## Company Profile
 
-If `config/companies/plank-and-go.json` is present, the grader uses that profile. If the parallel company-profile work has not landed yet, the pipeline uses a built-in Plank & Go fallback context and keeps running.
+The grader loads `config/companies/plank-and-go.json` for offers, discovery questions, objections, and in-home sales motion. If that profile is missing, the pipeline uses a built-in Plank & Go fallback context and keeps running.
 
 ## Local Mock Run
 
@@ -50,7 +50,7 @@ reports/weekly/plank-and-go/<week-start>/<rep-id>/draft.json
 
 ## Transcript Folder Shape
 
-The CLI accepts `.json`, `.md`, and `.txt` files. JSON files should include `appointment_id`, `rep_id`, `rep_name`, `appointment_at`, and either `transcript` text or `utterances`.
+The CLI accepts `.json`, `.md`, and `.txt` appointment files. JSON files should include `appointment_id`, `rep_id`, `rep_name`, `appointment_at`, and either `transcript` text or `utterances`. Documentation files such as `README.md` are skipped. Long appointments keep both the opening and the close if a transcript exceeds the grading window.
 
 ## Tests
 

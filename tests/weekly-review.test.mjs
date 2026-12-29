@@ -7,9 +7,10 @@ import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadCompanyContext } from "../scripts/coach/weekly-review/company-context.mjs";
 import { gradeAppointment } from "../scripts/coach/weekly-review/grade-appointment.mjs";
+import { validateInHomeScorecard } from "../scripts/coach/weekly-review/llm-grader.mjs";
 import { IN_HOME_RUBRIC_KEYS } from "../scripts/coach/weekly-review/rubric.mjs";
 import { renderWeeklyReportHtml, renderWeeklyReportMarkdown } from "../scripts/coach/weekly-review/render.mjs";
-import { loadTranscriptFolder } from "../scripts/coach/weekly-review/transcripts.mjs";
+import { appointmentTranscriptText, loadTranscriptFolder } from "../scripts/coach/weekly-review/transcripts.mjs";
 import { buildWeeklyRepReport } from "../scripts/coach/weekly-review/weekly-report.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +37,15 @@ test("sample transcripts are labeled as example data", () => {
     assert.equal(appointment.example_data, true);
     assert.match(appointment.example_label, /EXAMPLE DATA/);
   }
+});
+
+test("default company context loads the repo Plank & Go profile", () => {
+  const context = loadCompanyContext({ root: ROOT });
+  assert.equal(context.profilePresent, true);
+  assert.equal(context.source, "profile");
+  assert.equal(context.profilePath, path.join("config", "companies", "plank-and-go.json"));
+  assert.match(context.salesMotion.primaryChannel, /in-home/i);
+  assert.ok(context.offers.includes("Click-lock LVP installation"));
 });
 
 test("company context uses fallback when plank-and-go.json is absent", () => {
@@ -151,6 +161,38 @@ test("weekly report includes trend, strengths, quoted fixes, and one drill", asy
     assert.match(output, /Drill for next week/);
     assert.match(output, /EXAMPLE DATA/);
   }
+});
+
+test("parent example folder skips README documentation", () => {
+  const parent = path.join(ROOT, "data", "examples", "plank-and-go", "weekly-review");
+  const appointments = loadTranscriptFolder(parent, { week: "2026-12-14" });
+  assert.equal(appointments.length, 6);
+  assert.equal(appointments.some((appointment) => /readme/i.test(appointment.source_path)), false);
+});
+
+test("long appointment transcripts keep the close instead of dropping the ending", () => {
+  const utterances = [
+    { speaker_label: "Rep", speaker_side: "rep", text: "Thanks for having me. Let's start in the kitchen." },
+    { speaker_label: "Homeowner", speaker_side: "homeowner", text: `${"The hallway is worn. ".repeat(2000)}` },
+    { speaker_label: "Rep", speaker_side: "rep", text: "If the numbers work, can we hold Thursday install?" }
+  ];
+  const text = appointmentTranscriptText({ recording_transcript: { utterances } }, 1200);
+  assert.match(text, /Thanks for having me/);
+  assert.match(text, /hold Thursday install/);
+  assert.match(text, /opening and close retained/);
+});
+
+test("LLM scorecards must include three distinct quoted strengths and fixes", () => {
+  const appointment = {
+    appointment_id: "example-1",
+    rep_id: "jordan-hale",
+    rep_name: "Jordan Hale"
+  };
+  const scores = Object.fromEntries(IN_HOME_RUBRIC_KEYS.map((key) => [key, 7]));
+  assert.throws(
+    () => validateInHomeScorecard({ scores, strengths: [{ dimension: "rapport", quote: "Hi" }], fixes: [{ dimension: "close_next_step", quote: "Bye" }] }, appointment, "openai"),
+    /three distinct quoted strengths/
+  );
 });
 
 test("CLI writes local markdown and html drafts and does not send them", () => {

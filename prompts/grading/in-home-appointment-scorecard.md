@@ -7,6 +7,7 @@ Quality bar:
 - Coaching must be specific to this appointment, this homeowner conversation, and this Utah in-home visit.
 - Score each dimension from 1-10.
 - Quote short transcript moments that justify the scores.
+- Return three strengths and three fixes from distinct rubric dimensions, each with a transcript quote.
 - Product education should follow diagnosis. Measure and quote walkthrough should happen with the homeowner, not as a silent takeoff.
 - Close / next step means a dated install, deposit, or decision-maker follow-up before leaving.
 

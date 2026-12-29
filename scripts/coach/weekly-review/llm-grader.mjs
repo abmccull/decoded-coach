@@ -46,6 +46,17 @@ export function validateInHomeScorecard(scorecard, appointment, providerName) {
     throw new Error(`${providerName} grader returned incomplete strengths or fixes for ${appointment.appointment_id}`);
   }
 
+  const distinctQuoted = (items) => {
+    const dimensions = new Set();
+    for (const item of items) {
+      if (item?.dimension && String(item.quote || "").trim()) dimensions.add(item.dimension);
+    }
+    return dimensions.size;
+  };
+  if (distinctQuoted(scorecard.strengths) < 3 || distinctQuoted(scorecard.fixes) < 3) {
+    throw new Error(`${providerName} grader must return three distinct quoted strengths and three distinct quoted fixes for ${appointment.appointment_id}`);
+  }
+
   scorecard.grader_provider = providerName;
   scorecard.appointment_id = scorecard.appointment_id || appointment.appointment_id;
   scorecard.rep_id = scorecard.rep_id || appointment.rep_id;
