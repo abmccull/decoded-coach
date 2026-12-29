@@ -17,6 +17,7 @@ import {
   reportArtifactEvents
 } from "@/db/schema";
 import { getCurrentAppUser } from "@/lib/data";
+import { asUuid } from "@/lib/ids";
 import { postSlackMessage } from "@/lib/slack";
 import type { FeedbackEntityType, RubricKey, UserRole } from "@/lib/types";
 
@@ -25,16 +26,11 @@ type ActionResult = {
   message: string;
 };
 
-const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const feedbackTableName = "coaching_feedback";
 const feedbackTable = sql.raw(feedbackTableName);
 
 function todayIsoDate() {
   return new Date().toISOString().slice(0, 10);
-}
-
-function asUuid(value: string | null | undefined) {
-  return value && uuidPattern.test(value) ? value : null;
 }
 
 async function getActor(roleHint: UserRole = "manager") {
@@ -46,7 +42,13 @@ async function getActor(roleHint: UserRole = "manager") {
 async function authorize(allowedRoles: UserRole[], roleHint: UserRole = "manager") {
   const actor = await getActor(roleHint);
   const authIsConfigured = Boolean(process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_COOKIE_SECRET);
-  if (authIsConfigured && !actor) {
+  if (!authIsConfigured) {
+    return {
+      actor,
+      result: { ok: false, message: "Authentication is not configured, so this action cannot persist." }
+    };
+  }
+  if (!actor) {
     return { actor, result: { ok: false, message: "You must be signed in to perform this action." } };
   }
   if (actor && !allowedRoles.includes(actor.role)) {
@@ -308,9 +310,15 @@ export async function saveUserMappingAction(input: {
   const { result } = await authorize(["admin"], "admin");
   if (result) return result;
 
+  const userId = asUuid(input.userId);
+  if (!userId) {
+    return { ok: false, message: "User ID must be a UUID." };
+  }
+
   const db = getDb();
   const now = new Date();
   const closeUserId = input.closeUserId?.trim() || null;
+  const managerUserId = asUuid(input.managerUserId);
 
   await db
     .update(appUsers)
@@ -320,16 +328,16 @@ export async function saveUserMappingAction(input: {
       active: true,
       updatedAt: now
     })
-    .where(eq(appUsers.id, input.userId));
+    .where(eq(appUsers.id, userId));
 
-  await db.delete(managerRepAssignments).where(eq(managerRepAssignments.repUserId, input.userId));
+  await db.delete(managerRepAssignments).where(eq(managerRepAssignments.repUserId, userId));
 
-  if (input.role === "rep" && input.managerUserId && asUuid(input.managerUserId)) {
+  if (input.role === "rep" && managerUserId) {
     await db
       .insert(managerRepAssignments)
       .values({
-        managerUserId: input.managerUserId,
-        repUserId: input.userId
+        managerUserId,
+        repUserId: userId
       })
       .onConflictDoNothing();
   }
@@ -345,16 +353,21 @@ export async function deactivateUserAction(userId: string): Promise<ActionResult
   const { result } = await authorize(["admin"], "admin");
   if (result) return result;
 
+  const normalizedUserId = asUuid(userId);
+  if (!normalizedUserId) {
+    return { ok: false, message: "User ID must be a UUID." };
+  }
+
   const db = getDb();
-  await db.delete(managerRepAssignments).where(eq(managerRepAssignments.repUserId, userId));
-  await db.delete(managerRepAssignments).where(eq(managerRepAssignments.managerUserId, userId));
+  await db.delete(managerRepAssignments).where(eq(managerRepAssignments.repUserId, normalizedUserId));
+  await db.delete(managerRepAssignments).where(eq(managerRepAssignments.managerUserId, normalizedUserId));
   await db
     .update(appUsers)
     .set({
       active: false,
       updatedAt: new Date()
     })
-    .where(eq(appUsers.id, userId));
+    .where(eq(appUsers.id, normalizedUserId));
 
   revalidateAppPaths();
   return { ok: true, message: "User deactivated." };

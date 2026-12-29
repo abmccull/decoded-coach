@@ -7,6 +7,9 @@ const protectedRoutes = ["/rep", "/manager", "/settings", "/api/reports/pdf"];
 export default function middleware(request: NextRequest) {
   if (!protectedRoutes.some((route) => request.nextUrl.pathname.startsWith(route))) return;
   if (!isNeonAuthConfigured) {
+    if (process.env.NODE_ENV !== "production") {
+      return NextResponse.next();
+    }
     return NextResponse.json(
       { error: "Authentication is not configured. Set NEON_AUTH_BASE_URL and NEON_AUTH_COOKIE_SECRET." },
       { status: 503 }

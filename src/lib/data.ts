@@ -18,6 +18,7 @@ import {
   reportArtifacts
 } from "@/db/schema";
 import { chooseCoachingFocus, strongestScoreDimension, weakestScoreDimension } from "./coaching-focus";
+import { isUuid } from "./ids";
 import { getMockDashboardData } from "./mock-data";
 import {
   rubricKeys,
@@ -60,10 +61,6 @@ function toNullableString(value: unknown) {
 
 function formatTrendLabel(value: string | Date) {
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(value));
-}
-
-function isUuid(value: string) {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
 function slug(value: string) {
@@ -1136,6 +1133,6 @@ export async function getDashboardData(options: {
     };
   } catch (error) {
     console.error(error);
-    return getMockDashboardData(options.roleHint || "manager", options.repId);
+    return null;
   }
 }
