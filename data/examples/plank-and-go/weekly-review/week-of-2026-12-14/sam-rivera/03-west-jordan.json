@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-sam-2026-12-18-west-jordan",
+  "rep_id": "sam-rivera",
+  "rep_name": "Sam Rivera",
+  "week": "2026-12-14",
+  "appointment_at": "2026-12-18T13:00:00-07:00",
+  "homeowner_label": "Example Homeowner F",
+  "city": "West Jordan",
+  "duration_minutes": 55,
+  "transcript": "Rep: Thanks for having me. I'm Sam with Plank and Go.\nHomeowner: Come in. The basement carpet smells after the last storm.\nRep: Which rooms got wet, and who uses the basement?\nHomeowner: Family room and office. Kids game down there.\nRep: Any moisture still in the subfloor?\nHomeowner: There's a stain by the window well.\nRep: Waterproof LVP is the safer product after a leak. This option can handle basement moisture better than carpet.\nHomeowner: Okay, that tracks.\nRep: I'll measure the family room: 240 square feet. Office is 110.\nHomeowner: What's the quote?\nRep: I can ballpark seventy-eight hundred. I'll send line items later.\nHomeowner: The other bid was cheaper.\nRep: We're better. You should decide soon because the sale ends Friday.\nHomeowner: I need to talk to my husband.\nRep: Alright, I'll follow up sometime. Bye."
+}

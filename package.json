@@ -10,6 +10,7 @@
         "start": "next start",
         "lint": "eslint . --max-warnings=0",
         "typecheck": "tsc --noEmit",
+        "test": "node --test tests/*.test.mjs",
         "preflight": "node scripts/preflight.mjs",
         "slack:check": "node scripts/slack-check.mjs",
         "slack:test": "node scripts/slack-check.mjs --post",
@@ -44,7 +45,8 @@
         "reports:period:prepare": "node scripts/reports/prepare-period-report.mjs",
         "coach:schedule:install": "powershell -ExecutionPolicy Bypass -File scripts/coach/install-scheduled-tasks.ps1",
         "coach:schedule:remove": "powershell -ExecutionPolicy Bypass -File scripts/coach/remove-scheduled-tasks.ps1",
-        "coach:interactive": "node scripts/coach/interactive-review.mjs"
+        "coach:interactive": "node scripts/coach/interactive-review.mjs",
+        "coach:weekly-review": "node scripts/coach/weekly-review/run.mjs"
     },
     "dependencies": {
         "@neondatabase/auth": "^0.3.0-beta",

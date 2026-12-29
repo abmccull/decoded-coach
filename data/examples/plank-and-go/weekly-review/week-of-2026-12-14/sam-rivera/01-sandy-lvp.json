@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-sam-2026-12-15-sandy",
+  "rep_id": "sam-rivera",
+  "rep_name": "Sam Rivera",
+  "week": "2026-12-14",
+  "appointment_at": "2026-12-15T11:00:00-07:00",
+  "homeowner_label": "Example Homeowner D",
+  "city": "Sandy",
+  "duration_minutes": 52,
+  "transcript": "Rep: Hey, I'm Sam. I'll just start measuring.\nHomeowner: Don't you want to see the rooms first?\nRep: I already know most Sandy homes need LVP. We have a sale this week.\nHomeowner: The kitchen floods a little when the washer runs.\nRep: LVP is waterproof so you're fine. Here's the popular gray color.\nHomeowner: We also have two dogs.\nRep: Gray hides hair. Anyway, the house looks like about 900 square feet.\nHomeowner: Are you going to measure?\nRep: I'll measure after we pick a color. Price is usually around nine thousand.\nHomeowner: That's more than the other bid.\nRep: We're better quality. You should just do it.\nHomeowner: I need to think about it.\nRep: Okay, I'll email something later. Bye."
+}

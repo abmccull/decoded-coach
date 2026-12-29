@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-sam-2026-12-16-draper",
+  "rep_id": "sam-rivera",
+  "rep_name": "Sam Rivera",
+  "week": "2026-12-14",
+  "appointment_at": "2026-12-16T16:00:00-07:00",
+  "homeowner_label": "Example Homeowner E",
+  "city": "Draper",
+  "duration_minutes": 48,
+  "transcript": "Rep: Hi. Let's look at samples in the garage.\nHomeowner: Can we walk the living room? That's the problem area.\nRep: Samples are easier out here. Hardwood looks premium.\nHomeowner: We have radiant heat and a toddler.\nRep: Hardwood is what most people want in Draper.\nHomeowner: Is hardwood okay over radiant heat?\nRep: Usually. I'll write a quote tonight.\nHomeowner: Can you measure while you're here?\nRep: I can estimate from the listing photos. Quote should land around fourteen thousand.\nHomeowner: Another bid included install and transitions.\nRep: Ours is nicer product. Think about it and call me.\nHomeowner: I need a real number before I talk to my wife.\nRep: I'll send a PDF. Have a good night."
+}

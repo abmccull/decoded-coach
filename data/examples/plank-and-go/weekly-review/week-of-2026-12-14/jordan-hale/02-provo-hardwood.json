@@ -1,0 +1,13 @@
+{
+  "example_data": true,
+  "example_label": "EXAMPLE DATA — fake transcript, not a real customer appointment",
+  "appointment_id": "example-jordan-2026-12-17-provo",
+  "rep_id": "jordan-hale",
+  "rep_name": "Jordan Hale",
+  "week": "2026-12-14",
+  "appointment_at": "2026-12-17T14:30:00-07:00",
+  "homeowner_label": "Example Homeowner B",
+  "city": "Provo",
+  "duration_minutes": 70,
+  "transcript": "Rep: Thanks for having me. Good to meet you. How's the house treating you this winter?\nHomeowner: Fine, except the dining room hardwood is cupped.\nRep: Which rooms are failing, who uses them, and do you have pets or moisture issues?\nHomeowner: Dining and office. No pets. We had a humidifier leak last year.\nRep: What's your timeline and budget range, and who decides?\nHomeowner: January if possible. Maybe twelve thousand. My spouse wants to see samples.\nRep: Because you mentioned cupping and the leak, engineered hardwood is safer than solid hardwood here. This option is more stable with humidity swings.\nHomeowner: I like the look.\nRep: Let's measure together. Dining is 210 square feet, office 132, with a transition at the tile.\nRep: The quote line items are moisture check, prep, engineered hardwood, transitions, and install. Total $11,860.\nHomeowner: I need to talk to my spouse.\nRep: Fair concern. What would need to be true for both of you to move forward?\nHomeowner: She wants to see the sample in this light.\nRep: Next step: can we book a Friday follow-up with both of you and hold a January install date if the sample works?\nHomeowner: Yes, Friday at 6."
+}
